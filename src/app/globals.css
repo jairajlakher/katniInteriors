@@ -18,8 +18,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--font-dm-sans), 'DM Sans', sans-serif; color: var(--text-primary); background: var(--surface-canvas); }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { margin: 0; overflow-x: hidden; font-family: var(--font-dm-sans), 'DM Sans', sans-serif; color: var(--text-primary); background: var(--surface-canvas); }
 a { text-decoration: none; color: inherit; }
 
 /* Header & Nav — Royal Lotus Mandala Pattern */
@@ -1112,6 +1112,44 @@ footer p { display: flex; align-items: center; gap: 7px; margin: 0; }
   .project-grid .bigproj img, .project-grid img { height: 280px; }
   footer { grid-template-columns: 1fr 1fr; }
   .review h2, .cta h2 { font-size: 38px; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 0 20px; }
+  .liv-hero { padding: 40px 0 56px; }
+  .liv-hero-container { padding: 0 20px; gap: 28px; }
+  .liv-hero-badge { font-size: 10px; letter-spacing: 0.08em; }
+  .liv-card { padding: 22px 18px; }
+  .section { padding: 56px 20px; }
+  .heading h2, .review h2, .cta h2 { font-size: 32px; }
+  .service-grid, .steps, .strip, footer {
+    grid-template-columns: 1fr;
+  }
+  .room-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .room img {
+    height: 170px;
+  }
+  .room div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+  }
+  .room b {
+    font-size: 14px;
+    white-space: normal;
+  }
+  .room span {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .floating-whatsapp {
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
 }
 /* OFFERINGS SECTION */
 .offerings-section {
