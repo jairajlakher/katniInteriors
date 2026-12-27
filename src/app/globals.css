@@ -994,7 +994,7 @@ footer {
   color: #fff;
   padding: 70px max(28px, calc((100vw - 1184px)/2));
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1.5fr;
   gap: 40px;
 }
 footer > div:not(:first-child) {

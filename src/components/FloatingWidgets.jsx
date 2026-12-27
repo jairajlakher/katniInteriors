@@ -3,20 +3,17 @@
 import React from 'react';
 import { MessageCircle, MessageSquare } from 'lucide-react';
 import content from '../data/content.json';
+import { getWhatsAppDigits } from '@/lib/contact';
 
 export default function FloatingWidgets({ onOpenQuote }) {
   const floatingWidgets = content?.floatingWidgets || {
-    whatsAppPhone: '+919000000000',
     whatsAppMessage:
       'Hi Archiage Interiors, I saw your page and would like a free interior cost estimate.',
     chatTooltip: 'Need a quick cost estimate?',
   };
 
   const openWhatsApp = () => {
-    const phone = (floatingWidgets.whatsAppPhone || '+919000000000').replace(
-      /\D/g,
-      ''
-    );
+    const phone = getWhatsAppDigits();
     const msg =
       floatingWidgets.whatsAppMessage ||
       'Hi Archiage Interiors, I would like a free interior cost estimate.';

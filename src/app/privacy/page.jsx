@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import content from '@/data/content.json';
+import { getContactPhone } from '@/lib/contact';
 
 export const metadata = {
   title: 'Privacy Policy — Archiage Interiors',
@@ -8,7 +9,7 @@ export const metadata = {
 };
 
 export default function PrivacyPage() {
-  const phone = content.footer.contact.phone;
+  const phone = getContactPhone();
   const locations = content.footer.contact.locations;
 
   return (

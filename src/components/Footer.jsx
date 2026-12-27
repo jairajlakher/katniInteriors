@@ -2,10 +2,12 @@ import React from 'react';
 import Link from 'next/link';
 import { Phone, MapPin } from 'lucide-react';
 import content from '../data/content.json';
+import { getContactPhone } from '@/lib/contact';
 
 export default function Footer() {
   const { brand, footer } = content;
-  const telHref = `tel:${(footer.contact.phone || '').replace(/\s+/g, '')}`;
+  const phone = getContactPhone();
+  const telHref = `tel:${phone.replace(/\s+/g, '')}`;
 
   return (
     <footer>
@@ -15,14 +17,6 @@ export default function Footer() {
           <small>{brand.tagline}</small>
         </div>
         {brand.summary && <p className="footer-summary">{brand.summary}</p>}
-      </div>
-      <div>
-        <b>{footer.explore.title}</b>
-        {footer.explore.links.map((link, idx) => (
-          <a key={idx} href={link.href}>
-            {link.label}
-          </a>
-        ))}
       </div>
       <div>
         <b>{footer.company.title}</b>
@@ -41,7 +35,7 @@ export default function Footer() {
       <div>
         <b>{footer.contact.title}</b>
         <a href={telHref} className="footer-contact-link">
-          <Phone size={14} /> {footer.contact.phone}
+          <Phone size={14} /> {phone}
         </a>
         <p>
           <MapPin size={14} /> {footer.contact.locations}

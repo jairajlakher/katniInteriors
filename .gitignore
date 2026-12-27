@@ -5,11 +5,13 @@ next-env.d.ts
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
 .DS_Store
-.env
-.env.local
-.env.*.local
+Thumbs.db
+
+# Environment files (keep .env.example tracked)
+.env*
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.neon

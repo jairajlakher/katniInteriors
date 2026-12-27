@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import content from '../data/content.json';
+import { getWhatsAppDigits } from '@/lib/contact';
 
 const defaultFormCard = {
   title: 'Get your free quote in 60 sec',
@@ -208,8 +209,7 @@ export default function ConsultationForm({ isModal = false, onClose }) {
     formData.services.join(', ') || 'Design Consultation';
 
   const handleWhatsAppHandoff = () => {
-    const rawPhone = content?.floatingWidgets?.whatsAppPhone || '+919000000000';
-    const waNumber = rawPhone.replace(/\D/g, '');
+    const waNumber = getWhatsAppDigits();
     const msg = [
       'Hi Archiage Interiors, I just requested a free quote.',
       `Name: ${formData.name}`,
