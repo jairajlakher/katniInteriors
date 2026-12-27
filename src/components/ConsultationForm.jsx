@@ -1,64 +1,95 @@
+'use client';
+
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   ShieldCheck,
-  Home,
-  Star,
+  Sparkles,
+  BadgeCheck,
   ChevronDown,
   Check,
   CheckCircle,
   ArrowLeft,
+  MessageCircle,
   X,
 } from 'lucide-react';
 import content from '../data/content.json';
 
 const defaultFormCard = {
-  title: 'Start your home journey',
+  title: 'Get your free quote in 60 sec',
   subtitle:
-    'Share your preferences to schedule a free 3D design consultation with our experts',
+    'Share your details for a free 3D concept & realistic cost estimate.',
   step: '1/2',
   trustPills: [
     { text: '5-Year warranty' },
-    { text: '10+ homes' },
-    { text: '4.9 rating' },
+    { text: 'Free 3D concept' },
+    { text: 'No hidden costs' },
   ],
-  namePlaceholder: 'Name',
-  phoneLabel: 'Phone Number',
+  namePlaceholder: 'Your full name',
+  phoneLabel: 'WhatsApp / Mobile Number',
   countryFlag: '🇮🇳',
   countryCode: '+91',
-  whatsAppOptIn: 'Send me updates on WhatsApp',
-  cityPlaceholder: 'Select City',
-  cities: [
-    'Indore',
-    'Bhopal',
-    'Chhatarpur',
-    'Sagar',
-    'Vidisha',
-  ],
+  whatsAppOptIn: 'Send my cost estimate on WhatsApp',
+  cityPlaceholder: 'Select your city',
+  cities: ['Indore', 'Bhopal', 'Chhatarpur', 'Sagar', 'Vidisha'],
   nextButtonText: 'GET FREE ESTIMATE',
-  step2Title: 'Tell us about your home',
-  step2Subtitle: 'Select your property type and estimated budget',
+  step2Title: 'Tell us about your space',
+  step2Subtitle: 'Pick what you need so our designer prepares the right plan.',
+  serviceOptionsLabel: 'What do you need?',
+  serviceOptionsHint: '(Select one or more)',
+  serviceOptions: [
+    '2D Design',
+    '3D Design',
+    'Design Consultation',
+    'Modular Kitchen',
+    'Wardrobe & Storage',
+    'Full Home Interior',
+    'Renovation',
+    'Turnkey Execution',
+  ],
   propertyTypes: [
-    'Cafe',
-    'Clinic',
-    'Shop',
     '1 BHK',
     '2 BHK',
     '3 BHK',
     '4 BHK+',
     'Villa / Independent House',
+    'Duplex / Penthouse',
+    'Cafe',
+    'Clinic',
+    'Shop',
+    'Office',
+    'Showroom',
+    'Salon / Studio',
   ],
-  budgetRanges: ['₹3L - ₹5L', '₹5L - ₹10L', '₹10L - ₹20L', '₹20L+'],
-  submitButtonText: 'SUBMIT CONSULTATION',
-  disclaimer: 'By submitting this form, you agree to the',
+  budgetRanges: [
+    '₹5,000 - ₹10,000',
+    '₹10,000 - ₹15,000',
+    '₹15,000 - ₹25,000',
+    '₹25,000 - ₹50,000',
+    '₹50K - ₹3L',
+    '₹3L - ₹5L',
+    '₹5L - ₹10L',
+    '₹10L - ₹20L',
+    '₹20L+',
+  ],
+  requirementsLabel: 'Your requirement (optional)',
+  requirementsPlaceholder:
+    'e.g. L-shape modular kitchen + 2 wardrobes, living room TV unit & false ceiling, or cafe layout...',
+  submitButtonText: 'BOOK FREE CONSULTATION',
+  reassurance: '100% free · No spam calls · Direct designer callback',
+  disclaimer: 'By submitting, you agree to our',
   privacyPolicy: 'privacy policy',
   termsAndConditions: 'terms and conditions',
-  successTitle: "You're all set!",
+  successTitle: "You're booked, {name}!",
   successMessage:
-    'Thanks {name}! Your free design consultation is confirmed. Our expert designer will call you shortly.',
+    "We've got your {services} request for a {propertyType} in {city} ({budget}). Our designer will reach out shortly — or tap below to fast-track your quote on WhatsApp.",
+  whatsAppCtaText: 'Chat on WhatsApp Now',
 };
 
 export default function ConsultationForm({ isModal = false, onClose }) {
   const formCard = content?.hero?.formCard || defaultFormCard;
+  const serviceOptions =
+    formCard?.serviceOptions || defaultFormCard.serviceOptions;
   const propertyTypes =
     formCard?.propertyTypes || defaultFormCard.propertyTypes;
   const budgetRanges =
@@ -72,11 +103,26 @@ export default function ConsultationForm({ isModal = false, onClose }) {
     phone: '',
     whatsAppOptIn: true,
     city: '',
-    propertyType: propertyTypes[3] || '2 BHK',
-    budget: budgetRanges[1] || '₹5L - ₹10L',
+    services: [serviceOptions[2] || 'Design Consultation'],
+    propertyType: propertyTypes[1] || '2 BHK',
+    budget: budgetRanges[6] || '₹5L - ₹10L',
+    requirements: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState({});
+
+  const toggleService = (option) => {
+    setFormData((prev) => {
+      const exists = prev.services.includes(option);
+      const next = exists
+        ? prev.services.filter((s) => s !== option)
+        : [...prev.services, option];
+      return { ...prev, services: next };
+    });
+    if (errors.services) setErrors({ ...errors, services: '' });
+  };
 
   const validateStep1 = () => {
     const errs = {};
@@ -98,13 +144,106 @@ export default function ConsultationForm({ isModal = false, onClose }) {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const readAttribution = () => {
+    if (typeof window === 'undefined') return {};
+    const params = new URLSearchParams(window.location.search);
+    return {
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content: params.get('utm_content') || '',
+      utm_term: params.get('utm_term') || '',
+      fbclid: params.get('fbclid') || '',
+      page_url: window.location.href,
+    };
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.services.length) {
+      setErrors({ ...errors, services: 'Please pick at least one option' });
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          whatsAppOptIn: formData.whatsAppOptIn,
+          city: formData.city,
+          services: formData.services,
+          propertyType: formData.propertyType,
+          budget: formData.budget,
+          requirements: formData.requirements.trim(),
+          attribution: readAttribution(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) {
+        setSubmitError(
+          data?.error ||
+            'Could not save your request right now. Please tap WhatsApp below to connect directly.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        'Network error while saving your request. Please try again or tap WhatsApp below.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const selectedServicesText =
+    formData.services.join(', ') || 'Design Consultation';
+
+  const handleWhatsAppHandoff = () => {
+    const rawPhone = content?.floatingWidgets?.whatsAppPhone || '+919000000000';
+    const waNumber = rawPhone.replace(/\D/g, '');
+    const msg = [
+      'Hi Archiage Interiors, I just requested a free quote.',
+      `Name: ${formData.name}`,
+      `City: ${formData.city}`,
+      `Looking for: ${selectedServicesText}`,
+      `Space: ${formData.propertyType}`,
+      `Budget: ${formData.budget}`,
+      formData.requirements.trim()
+        ? `Requirement: ${formData.requirements.trim()}`
+        : null,
+      `Phone: ${formData.phone}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    window.open(
+      `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
+  const formatTemplate = (template) =>
+    template
+      .replace('{name}', formData.name || 'there')
+      .replace('{phone}', formData.phone || '')
+      .replace('{city}', formData.city || 'your city')
+      .replace('{services}', selectedServicesText)
+      .replace('{propertyType}', formData.propertyType || 'space')
+      .replace('{budget}', formData.budget || '');
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitting(false);
+    setSubmitError('');
     setStep(1);
     setErrors({});
     if (isModal && onClose) {
@@ -115,8 +254,10 @@ export default function ConsultationForm({ isModal = false, onClose }) {
         phone: '',
         whatsAppOptIn: true,
         city: '',
-        propertyType: propertyTypes[3] || '2 BHK',
-        budget: budgetRanges[1] || '₹5L - ₹10L',
+        services: [serviceOptions[2] || 'Design Consultation'],
+        propertyType: propertyTypes[1] || '2 BHK',
+        budget: budgetRanges[6] || '₹5L - ₹10L',
+        requirements: '',
       });
     }
   };
@@ -137,18 +278,28 @@ export default function ConsultationForm({ isModal = false, onClose }) {
       {submitted ? (
         <div className="liv-success-state">
           <CheckCircle className="liv-success-icon" size={54} />
-          <h3>{formCard.successTitle || "You're all set!"}</h3>
+          <h3>
+            {formatTemplate(formCard.successTitle || defaultFormCard.successTitle)}
+          </h3>
           <p>
-            {(formCard.successMessage || defaultFormCard.successMessage)
-              .replace('{name}', formData.name || 'there')
-              .replace('{phone}', formData.phone || '')}
+            {formatTemplate(
+              formCard.successMessage || defaultFormCard.successMessage
+            )}
           </p>
           <button
             type="button"
-            className="liv-btn-next"
+            className="liv-btn-whatsapp"
+            onClick={handleWhatsAppHandoff}
+          >
+            <MessageCircle size={18} />
+            {formCard.whatsAppCtaText || defaultFormCard.whatsAppCtaText}
+          </button>
+          <button
+            type="button"
+            className="liv-btn-secondary"
             onClick={handleReset}
           >
-            {isModal ? 'Done' : 'Book Another Consultation'}
+            {isModal ? 'Done' : 'Submit Another Inquiry'}
           </button>
         </div>
       ) : (
@@ -182,12 +333,12 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                 <span>{trustPills[0]?.text || '5-Year warranty'}</span>
               </div>
               <div className="liv-trust-pill">
-                <Home size={13} className="pill-icon" />
-                <span>{trustPills[1]?.text || '10+ homes'}</span>
+                <Sparkles size={13} className="pill-icon star-icon" />
+                <span>{trustPills[1]?.text || 'Free 3D concept'}</span>
               </div>
               <div className="liv-trust-pill">
-                <Star size={13} className="pill-icon star-icon" />
-                <span>{trustPills[2]?.text || '4.9 rating'}</span>
+                <BadgeCheck size={13} className="pill-icon check-icon" />
+                <span>{trustPills[2]?.text || 'No hidden costs'}</span>
               </div>
             </div>
           )}
@@ -199,7 +350,7 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                 <input
                   type="text"
                   className={`liv-input ${errors.name ? 'is-error' : ''}`}
-                  placeholder={formCard.namePlaceholder || 'Name'}
+                  placeholder={formCard.namePlaceholder || 'Your full name'}
                   value={formData.name}
                   onChange={(e) => {
                     setFormData({ ...formData, name: e.target.value });
@@ -223,7 +374,7 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                   </div>
                   <div className="liv-phone-input-wrap">
                     <label className="liv-phone-label">
-                      {formCard.phoneLabel || 'Phone Number'}
+                      {formCard.phoneLabel || 'WhatsApp / Mobile Number'}
                     </label>
                     <input
                       type="tel"
@@ -261,7 +412,7 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                   {formData.whatsAppOptIn && <Check size={12} />}
                 </span>
                 <span className="liv-checkbox-label">
-                  {formCard.whatsAppOptIn || 'Send me updates on WhatsApp'}
+                  {formCard.whatsAppOptIn || 'Send my cost estimate on WhatsApp'}
                 </span>
               </label>
 
@@ -280,7 +431,7 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                     }}
                   >
                     <option value="" disabled>
-                      {formCard.cityPlaceholder || 'Select City'}
+                      {formCard.cityPlaceholder || 'Select your city'}
                     </option>
                     {cities.map((c, idx) => (
                       <option key={idx} value={c}>
@@ -305,7 +456,34 @@ export default function ConsultationForm({ isModal = false, onClose }) {
           {step === 2 && (
             <form onSubmit={handleSubmit} className="liv-form">
               <div className="liv-step2-group">
-                <label className="liv-group-label">Property Type</label>
+                <label className="liv-group-label">
+                  {formCard.serviceOptionsLabel || 'What do you need?'}{' '}
+                  <span className="liv-label-hint">
+                    {formCard.serviceOptionsHint || '(Select one or more)'}
+                  </span>
+                </label>
+                <div className="liv-pill-grid">
+                  {serviceOptions.map((opt, idx) => (
+                    <button
+                      type="button"
+                      key={idx}
+                      aria-pressed={formData.services.includes(opt)}
+                      className={`liv-choice-pill ${
+                        formData.services.includes(opt) ? 'selected' : ''
+                      }`}
+                      onClick={() => toggleService(opt)}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+                {errors.services && (
+                  <span className="liv-error-text">{errors.services}</span>
+                )}
+              </div>
+
+              <div className="liv-step2-group">
+                <label className="liv-group-label">Property / Space Type</label>
                 <div className="liv-pill-grid">
                   {propertyTypes.map((pt, idx) => (
                     <button
@@ -344,30 +522,81 @@ export default function ConsultationForm({ isModal = false, onClose }) {
                 </div>
               </div>
 
-              <button type="submit" className="liv-btn-next">
-                {formCard.submitButtonText || 'SUBMIT CONSULTATION'}
+              <div className="liv-step2-group">
+                <label
+                  htmlFor="lead-requirements"
+                  className="liv-group-label"
+                >
+                  {formCard.requirementsLabel ||
+                    defaultFormCard.requirementsLabel}
+                </label>
+                <textarea
+                  id="lead-requirements"
+                  className="liv-input liv-textarea"
+                  rows={3}
+                  maxLength={1000}
+                  placeholder={
+                    formCard.requirementsPlaceholder ||
+                    defaultFormCard.requirementsPlaceholder
+                  }
+                  value={formData.requirements}
+                  onChange={(e) =>
+                    setFormData({ ...formData, requirements: e.target.value })
+                  }
+                />
+              </div>
+
+              {submitError && (
+                <div className="liv-submit-error" role="alert">
+                  <p>{submitError}</p>
+                  <button
+                    type="button"
+                    className="liv-btn-whatsapp"
+                    onClick={handleWhatsAppHandoff}
+                  >
+                    <MessageCircle size={16} />
+                    {formCard.whatsAppCtaText || defaultFormCard.whatsAppCtaText}
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="liv-btn-next"
+                disabled={submitting}
+              >
+                {submitting
+                  ? 'SAVING REQUEST...'
+                  : formCard.submitButtonText || 'BOOK FREE CONSULTATION'}
               </button>
 
               <button
                 type="button"
                 className="liv-back-link"
-                onClick={() => setStep(1)}
+                onClick={() => {
+                  setSubmitError('');
+                  setStep(1);
+                }}
+                disabled={submitting}
               >
                 <ArrowLeft size={14} /> Back to details
               </button>
             </form>
           )}
 
-          {/* Disclaimer */}
+          {/* Reassurance & Disclaimer */}
+          {formCard.reassurance && (
+            <p className="liv-reassurance">{formCard.reassurance}</p>
+          )}
           <p className="liv-disclaimer">
-            {formCard.disclaimer || 'By submitting this form, you agree to the'}{' '}
-            <a href="#privacy">
+            {formCard.disclaimer || 'By submitting, you agree to our'}{' '}
+            <Link href="/privacy">
               {formCard.privacyPolicy || 'privacy policy'}
-            </a>{' '}
+            </Link>{' '}
             &amp;{' '}
-            <a href="#terms">
+            <Link href="/terms">
               {formCard.termsAndConditions || 'terms and conditions'}
-            </a>
+            </Link>
           </p>
         </>
       )}

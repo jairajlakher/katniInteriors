@@ -18,7 +18,7 @@ export default function Offerings({ onOpenQuote }) {
         {/* Section Header */}
         <div className="offerings-header">
           <div className="offerings-header-text">
-            <p className="eyebrow">{offerings.eyebrow || 'THE ORA ADVANTAGE'}</p>
+            <p className="eyebrow">{offerings.eyebrow || 'WHY ARCHIAGE INTERIORS'}</p>
             <h2 className="offerings-title">{offerings.title || 'Our Interior Promises'}</h2>
             <p className="offerings-subtitle">{offerings.subtitle}</p>
           </div>

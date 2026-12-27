@@ -1,44 +1,50 @@
 {
   "brand": {
-    "name": "ORA",
-    "tagline": "INTERIORS"
+    "name": "Archiage",
+    "tagline": "INTERIORS",
+    "summary": "Smart residential & commercial interiors across Madhya Pradesh. Fixed-price quotes, 3D previews & a 5-year warranty."
   },
   "navigation": {
     "links": [
       { "label": "Services", "href": "#services" },
-      { "label": "Design Ideas", "href": "#ideas" },
-      { "label": "How it works", "href": "#process" },
-      { "label": "Projects", "href": "#projects" },
+      { "label": "Ideas", "href": "#ideas" },
+      { "label": "Process", "href": "#process" },
       { "label": "Reviews", "href": "#reviews" }
     ],
     "ctaButton": "GET FREE QUOTE"
   },
   "hero": {
+    "badge": "NOW SERVING INDORE · BHOPAL · SAGAR · VIDISHA · CHHATARPUR",
     "headline": {
-      "part1": "Transform your home with",
-      "part2": "interiors",
-      "highlight": "tailored to your",
-      "highlightYellow": "budget & style"
+      "part1": "Smart interiors for",
+      "part2": "homes & spaces —",
+      "highlight": "fixed price, zero",
+      "highlightYellow": "hidden costs."
     },
     "subtitles": [
-      "Personalized End-to-End Design With 10-Year Assured Warranty.",
-      "Crafted With Passion For 10,000+ Happy Homeowners"
+      "Get a free 3D design concept & itemized quote before you spend a rupee.",
+      "For 1–4 BHK homes, villas, cafes, clinics & shops across MP — backed by a 5-year warranty."
+    ],
+    "highlights": [
+      "Free site visit & measurement",
+      "Callback within 2 hours",
+      "No obligation to book"
     ],
     "formCard": {
-      "title": "Start your home journey",
-      "subtitle": "Share your preferences to schedule a free 3D design consultation with our experts",
+      "title": "Get your free quote in 60 sec",
+      "subtitle": "Share your details for a free 3D concept & realistic cost estimate.",
       "step": "1/2",
       "trustPills": [
         { "text": "5-Year warranty" },
-        { "text": "10+ homes" },
-        { "text": "4.9 rating" }
+        { "text": "Free 3D concept" },
+        { "text": "No hidden costs" }
       ],
-      "namePlaceholder": "Name",
-      "phoneLabel": "Phone Number",
+      "namePlaceholder": "Your full name",
+      "phoneLabel": "WhatsApp / Mobile Number",
       "countryFlag": "🇮🇳",
       "countryCode": "+91",
-      "whatsAppOptIn": "Send me updates on WhatsApp",
-      "cityPlaceholder": "Select City",
+      "whatsAppOptIn": "Send my cost estimate on WhatsApp",
+      "cityPlaceholder": "Select your city",
       "cities": [
         "Indore",
         "Bhopal",
@@ -47,98 +53,129 @@
         "Vidisha"
       ],
       "nextButtonText": "GET FREE ESTIMATE",
-      "step2Title": "Tell us about your home",
-      "step2Subtitle": "Select your property type and estimated budget",
+      "step2Title": "Tell us about your space",
+      "step2Subtitle": "Pick what you need so our designer prepares the right plan.",
+      "serviceOptionsLabel": "What do you need?",
+      "serviceOptionsHint": "(Select one or more)",
+      "serviceOptions": [
+        "2D Design",
+        "3D Design",
+        "Design Consultation",
+        "Modular Kitchen",
+        "Wardrobe & Storage",
+        "Full Home Interior",
+        "Renovation",
+        "Turnkey Execution"
+      ],
       "propertyTypes": [
-        "Cafe",
-        "Clinic",
-        "Shop",
         "1 BHK",
         "2 BHK",
         "3 BHK",
         "4 BHK+",
-        "Villa / Independent House"
+        "Villa / Independent House",
+        "Duplex / Penthouse",
+        "Cafe",
+        "Clinic",
+        "Shop",
+        "Office",
+        "Showroom",
+        "Salon / Studio"
       ],
-      "budgetRanges": ["₹3L - ₹5L", "₹5L - ₹10L", "₹10L - ₹20L", "₹20L+"],
-      "submitButtonText": "SUBMIT CONSULTATION",
-      "disclaimer": "By submitting this form, you agree to the",
+      "budgetRanges": [
+        "₹5,000 - ₹10,000",
+        "₹10,000 - ₹15,000",
+        "₹15,000 - ₹25,000",
+        "₹25,000 - ₹50,000",
+        "₹50K - ₹3L",
+        "₹3L - ₹5L",
+        "₹5L - ₹10L",
+        "₹10L - ₹20L",
+        "₹20L+"
+      ],
+      "requirementsLabel": "Your requirement (optional)",
+      "requirementsPlaceholder": "e.g. L-shape modular kitchen + 2 wardrobes, living room TV unit & false ceiling, or cafe layout...",
+      "submitButtonText": "BOOK FREE CONSULTATION",
+      "reassurance": "100% free · No spam calls · Direct designer callback",
+      "disclaimer": "By submitting, you agree to our",
       "privacyPolicy": "privacy policy",
       "termsAndConditions": "terms and conditions",
-      "successTitle": "You're all set!",
-      "successMessage": "Thanks {name}! Your free design consultation is confirmed. Our expert designer will call you shortly."
+      "successTitle": "You're booked, {name}!",
+      "successMessage": "We've got your {services} request for a {propertyType} in {city} ({budget}). Our designer will reach out shortly — or tap below to fast-track your quote on WhatsApp.",
+      "whatsAppCtaText": "Chat on WhatsApp Now"
     }
   },
   "floatingWidgets": {
     "whatsAppPhone": "+919000000000",
-    "chatTooltip": "We're online. How may I assist you?"
+    "whatsAppMessage": "Hi Archiage Interiors, I saw your page and would like a free interior cost estimate.",
+    "chatTooltip": "Need a quick cost estimate?"
   },
   "featuresStrip": [
     {
       "icon": "ShieldCheck",
-      "title": "Transparent pricing",
-      "subtitle": "No hidden surprises"
+      "title": "Itemized pricing",
+      "subtitle": "Know every rupee upfront"
     },
     {
       "icon": "Clock",
-      "title": "On-time delivery",
-      "subtitle": "Clear project milestones"
+      "title": "On-time handover",
+      "subtitle": "Milestone-tracked build"
     },
     {
       "icon": "Palette",
-      "title": "Personalised design",
-      "subtitle": "Your style, our expertise"
+      "title": "3D before you build",
+      "subtitle": "Preview your space first"
     },
     {
       "icon": "Star",
-      "title": "Quality assured",
-      "subtitle": "Premium materials"
+      "title": "5-year warranty",
+      "subtitle": "Modular woodwork & hardware"
     }
   ],
   "offeringsSection": {
-    "eyebrow": "THE ORA ADVANTAGE",
-    "title": "Our Interior Promises",
-    "subtitle": "Precision craftsmanship, assured durability, and honest pricing across every home.",
-    "ctaButton": "GET FREE QUOTE",
+    "eyebrow": "WHY ARCHIAGE INTERIORS",
+    "title": "Startup speed. Studio-grade quality.",
+    "subtitle": "No middlemen, no vague contractor quotes, no surprise add-ons. Just clear 3D designs, honest pricing, and dependable execution.",
+    "ctaButton": "GET FREE ESTIMATE",
     "cards": [
       {
         "id": "warranty",
         "icon": "ShieldCheck",
         "badge": "Assurance",
-        "title": "Warranty & Care",
-        "color": "#ea5455",
+        "title": "Warranty & Support",
+        "color": "#c45a38",
         "items": [
           {
             "title": "5-Year Modular Warranty",
-            "desc": "Complete coverage for cabinets, woodwork, and premium hardware."
+            "desc": "Coverage on factory-made cabinets, woodwork, and branded hardware."
           },
           {
             "title": "1-Year On-Site Care",
-            "desc": "Free maintenance on electrical, plumbing, and painting finishes."
+            "desc": "Post-handover support for electrical, plumbing, and finishing tweaks."
           }
         ]
       },
       {
         "id": "engineering",
         "icon": "Sparkles",
-        "badge": "Technology",
-        "title": "Smart Craftsmanship",
-        "color": "#f59e0b",
+        "badge": "Quality",
+        "title": "Built to Last Daily Use",
+        "color": "#b58024",
         "items": [
           {
             "title": "Moisture-Lock Edges",
-            "desc": "Hermetic edge banding prevents water penetration and swelling."
+            "desc": "Sealed edge banding helps prevent kitchen swelling and water damage."
           },
           {
-            "title": "Zero-Bubble Finish",
-            "desc": "Seamless vacuum-press laminates that never peel or blister."
+            "title": "Clean Factory Finish",
+            "desc": "Smooth, bubble-free pressed laminates that outlast local carpentry."
           },
           {
-            "title": "High-Load Structure",
-            "desc": "Heavy-duty reinforced framing built for decades of daily use."
+            "title": "Heavy-Duty Hardware",
+            "desc": "Sturdy soft-close channels and hinges made for everyday load."
           },
           {
             "title": "Ergonomic Layouts",
-            "desc": "Kitchen work triangles engineered to reduce cooking fatigue."
+            "desc": "Smart kitchen and storage planning that maximizes every sq. ft."
           }
         ]
       },
@@ -146,148 +183,247 @@
         "id": "pricing",
         "icon": "Wallet",
         "badge": "Transparent",
-        "title": "Price Benefits",
-        "color": "#10b981",
+        "title": "Honest Pricing",
+        "color": "#2e6f5e",
         "items": [
           {
-            "title": "Best Value Guarantee",
-            "desc": "Premium branded materials priced fairly without compromise."
+            "title": "Line-by-Line Quote",
+            "desc": "See material, hardware & labour costs clearly before you sign."
           },
           {
-            "title": "Flexible EMI Plans",
-            "desc": "Easy monthly financing with zero hidden interest options."
+            "title": "Stage-Wise Milestones",
+            "desc": "Pay in structured stages linked to real on-site progress."
           },
           {
-            "title": "Zero Hidden Costs",
-            "desc": "Clear, itemized milestones with no surprise additions."
+            "title": "Zero Hidden Add-Ons",
+            "desc": "What we finalize in your approved BOQ is what you pay."
           }
         ]
       }
     ]
   },
   "servicesSection": {
-    "eyebrow": "WHAT WE DO",
-    "title": "Everything your home needs.",
-    "description": "Choose a single room or transform your entire home with one design partner.",
+    "eyebrow": "WHAT WE BUILD",
+    "title": "Homes, kitchens & business spaces.",
+    "description": "Start with a single room or hand us the keys for a full turnkey fit-out. One team, one quote, one deadline.",
+    "cardCta": "Get estimate",
     "services": [
       {
         "icon": "Home",
         "title": "Full Home Interiors",
-        "text": "A complete design-to-installation experience."
+        "text": "Complete design-to-handover interiors for 1–4 BHK flats and villas."
       },
       {
         "icon": "Palette",
         "title": "Modular Kitchens",
-        "text": "Smart storage with finishes made for you."
+        "text": "Smart storage, water-resistant boards & finishes built for Indian cooking."
       },
       {
         "icon": "ShieldCheck",
         "title": "Wardrobes & Storage",
-        "text": "Beautiful organisation for every room."
+        "text": "Space-saving wardrobes, TV units & study setups tailored to your layout."
       },
       {
         "icon": "Calculator",
-        "title": "Renovation",
-        "text": "Refresh, remodel and reimagine your space."
+        "title": "Cafes, Clinics & Shops",
+        "text": "Fast, budget-smart commercial interiors & renovations ready for launch."
       }
-    ]
+    ],
+    "ourServicesCard": {
+      "title": "Our services",
+      "items": [
+        "2D floor plans",
+        "3D design & renders",
+        "Modular kitchens",
+        "Modular wardrobes",
+        "Lighting",
+        "Flooring",
+        "Electrical work",
+        "Civil work",
+        "False ceiling",
+        "Wall design & painting"
+      ],
+      "sideEyebrow": "ONE TEAM · END-TO-END",
+      "sideTitle": "Need a single work or the full home?",
+      "sideText": "Hire us for individual scopes like false ceiling, lighting, flooring, or civil work — or bundle everything under one fixed quote with zero contractor chasing.",
+      "sideCta": "Get free estimate"
+    }
   },
   "designIdeasSection": {
-    "eyebrow": "GET INSPIRED",
-    "title": "Spaces made to live in.",
-    "linkText": "View all designs",
-    "linkHref": "#projects",
+    "eyebrow": "STYLE INSPIRATION",
+    "title": "Spaces our clients ask for most.",
+    "linkText": "Get a custom quote",
+    "linkHref": "#quote-form",
+    "cardCta": "Get cost for this",
     "rooms": [
       {
         "name": "Kitchen",
-        "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"
+        "image": "/images/room-kitchen.jpg"
       },
       {
         "name": "Living Room",
-        "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+        "image": "/images/room-living.jpg"
       },
       {
         "name": "Bedroom",
-        "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"
+        "image": "/images/room-bedroom.jpg"
       },
       {
         "name": "Wardrobe",
-        "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+        "image": "/images/room-wardrobe.jpg"
       }
     ]
   },
   "processSection": {
-    "eyebrow": "THE ORA JOURNEY",
-    "title": "From idea to move-in.",
+    "eyebrow": "HOW IT WORKS & WHAT'S INCLUDED",
+    "title": "From inquiry to handover, stress-free.",
+    "subtitle": "Every kitchen, bedroom, wardrobe, and living room follows one transparent 4-step workflow — so you always know what gets built and what it costs.",
     "steps": [
       {
         "step": "01",
-        "title": "Tell us your story",
-        "description": "Share your home, needs, style and budget."
+        "timeline": "Day 1 · 60 sec",
+        "title": "Share your space",
+        "description": "Tell us your city, property type, whether you need 2D, 3D, or full interiors, and your rough budget.",
+        "points": [
+          "Works for 1–4 BHK, villas, cafes, clinics & shops",
+          "Pick specific rooms or a full turnkey home",
+          "Instant WhatsApp confirmation & designer assignment"
+        ]
       },
       {
         "step": "02",
-        "title": "Meet your designer",
-        "description": "Get a dedicated expert and curated concepts."
+        "timeline": "Day 2–3 · Free",
+        "title": "Free consultation & measurement",
+        "description": "Talk to our designer on WhatsApp or schedule a free site visit to capture exact room measurements.",
+        "points": [
+          "On-site laser measurement for kitchen, rooms & walls",
+          "Discuss storage needs, family routine & style mood",
+          "Initial feasibility check & ballpark budget range"
+        ]
       },
       {
         "step": "03",
-        "title": "Design & refine",
-        "description": "Review layouts, materials and 3D visualisations."
+        "timeline": "Day 4–10",
+        "title": "2D / 3D design & fixed quote",
+        "description": "Review 2D floor plans, realistic 3D renders, physical material samples, and a line-by-line BOQ quote.",
+        "points": [
+          "2D layout drawings for kitchen, bedroom, wardrobe & living",
+          "3D visuals so you preview colours, lights & finishes",
+          "Fixed itemized quote with zero hidden add-ons"
+        ]
       },
       {
         "step": "04",
-        "title": "Build & move in",
-        "description": "We coordinate production, installation and handover."
+        "timeline": "Build & Handover",
+        "title": "Build, track & move in",
+        "description": "Factory-precision production, clean on-site installation, quality checks, and stage-wise handover.",
+        "points": [
+          "Supervised carpentry, electrical, ceiling & paint work",
+          "Regular WhatsApp photo updates at every stage",
+          "Deep finish inspection & 5-year modular warranty"
+        ]
+      }
+    ],
+    "roomDetailsTitle": "Room-by-room details we cover",
+    "roomDetailsSubtitle": "Whether you book one room or your entire home, here is what our design and execution plan includes.",
+    "roomDetailsCta": "Get quote for this",
+    "roomDetails": [
+      {
+        "name": "Modular Kitchen",
+        "tag": "Smart & Durable",
+        "summary": "Engineered for everyday Indian cooking with moisture-safe materials and clutter-free storage.",
+        "items": [
+          "L-shape, U-shape, parallel, or straight 2D/3D layout",
+          "Water-resistant BWP ply & sealed edge banding",
+          "Soft-close tandem drawers, cutlery trays & tall pantry",
+          "Chimney, hob, sink, quartz top & backsplash planning",
+          "Warm under-cabinet LED strips & overhead lofts"
+        ]
+      },
+      {
+        "name": "Living Room",
+        "tag": "Warm & Welcoming",
+        "summary": "A cohesive first impression balancing comfort, clean entertainment units, and ambient lighting.",
+        "items": [
+          "Custom TV unit with fluted paneling & hidden wiring",
+          "False ceiling design with cove & recessed spotlights",
+          "Accent wall textures, paint palette & display niches",
+          "Foyer console, pooja corner & seating flow layout",
+          "Curtain pelmets & coordinated decor guidance"
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "tag": "Calm & Practical",
+        "summary": "Restful bedrooms designed with smart lighting, bedside utility, and clutter-free circulation.",
+        "items": [
+          "Upholstered or fluted headboard wall & side tables",
+          "Work-from-home study desk & compact vanity corner",
+          "Ambient ceiling lights, reading sconces & pendants",
+          "Balanced colour, laminate & fabric mood board",
+          "Kids' bedroom study & playful storage options"
+        ]
+      },
+      {
+        "name": "Wardrobe & Storage",
+        "tag": "Floor-to-Ceiling",
+        "summary": "Maximized vertical storage tailored to your clothes, luggage, and daily dressing routine.",
+        "items": [
+          "Sliding, hinged, or walk-in wardrobe configurations",
+          "Full-height loft cabinets for suitcases & seasonal use",
+          "Custom internals: drawers, hanging zones & locker",
+          "Soft-close channels, mirrors & brass/profile handles",
+          "Optional sensor LED lighting & open display niche"
+        ]
       }
     ]
   },
   "projectsSection": {
-    "eyebrow": "OUR WORK",
-    "title": "Real homes. Real stories.",
+    "eyebrow": "RECENT CONCEPTS & WORK",
+    "title": "Built for real budgets & local spaces.",
     "projects": [
       {
-        "title": "Earth & Oak",
-        "location": "3 BHK · Pune",
+        "title": "Warm Oak & Minimal",
+        "location": "3 BHK · Indore",
         "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
         "featured": true
       },
       {
         "title": "Soft Contemporary",
-        "location": "2 BHK · Mumbai",
+        "location": "2 BHK · Bhopal",
         "image": "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=800&q=80",
         "featured": false
       },
       {
-        "title": "Modern Luxe",
-        "location": "4 BHK · Hyderabad",
+        "title": "Modern Luxe Living",
+        "location": "Independent House · Sagar",
         "image": "https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=800&q=80",
         "featured": false
       }
     ]
   },
   "reviewsSection": {
-    "eyebrow": "HAPPY HOMEOWNERS",
-    "titlePrefix": "“It finally feels like ",
-    "titleHighlight": "us.",
+    "eyebrow": "CLIENT EXPERIENCE",
+    "titlePrefix": "“Clear quote, clean work, ",
+    "titleHighlight": "zero surprises.",
     "titleSuffix": "”",
-    "quote": "“The team understood our lifestyle instead of just showing us catalogues. Every room has a purpose, and somehow the whole home still feels cohesive.”",
-    "author": "— Ananya & Rohan · Bengaluru",
+    "quote": "“We compared quotes before picking Archiage — theirs was the only one broken down line by line. Everything matched the 3D layout and was finished without last-minute extras.”",
+    "author": "— Homeowner, 2 BHK · Bhopal",
     "stars": "★★★★★"
   },
   "ctaSection": {
-    "eyebrow": "READY WHEN YOU ARE",
-    "titleLine1": "Let's design a home",
-    "titleLine2": "you'll love coming back to.",
-    "buttonText": "Start with a free consultation"
+    "eyebrow": "FREE 3D CONCEPT · NO OBLIGATION",
+    "titleLine1": "Planning a home or shop interior?",
+    "titleLine2": "Get your estimate before you commit.",
+    "buttonText": "Get my free quote"
   },
   "footer": {
     "explore": {
       "title": "Explore",
       "links": [
         { "label": "Services", "href": "#services" },
-        { "label": "Design Ideas", "href": "#ideas" },
-        { "label": "Projects", "href": "#projects" }
+        { "label": "Style Ideas", "href": "#ideas" },
+        { "label": "Our Services", "href": "#our-services" }
       ]
     },
     "company": {
@@ -295,7 +431,9 @@
       "links": [
         { "label": "How it works", "href": "#process" },
         { "label": "Reviews", "href": "#reviews" },
-        { "label": "Contact", "href": "#" }
+        { "label": "Get free quote", "href": "#quote-form" },
+        { "label": "Privacy Policy", "href": "/privacy" },
+        { "label": "Terms & Conditions", "href": "/terms" }
       ]
     },
     "contact": {
@@ -306,7 +444,7 @@
   },
   "modal": {
     "eyebrow": "FREE CONSULTATION",
-    "title": "Tell us about your home.",
+    "title": "Tell us about your space.",
     "placeholders": {
       "name": "Your name",
       "phone": "Phone number",

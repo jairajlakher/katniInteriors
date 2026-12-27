@@ -3,20 +3,20 @@ import { ArrowRight } from 'lucide-react';
 import { renderIcon } from './icons';
 import content from '../data/content.json';
 
-function ServiceCard({ icon, title, text }) {
+function ServiceCard({ icon, title, text, ctaLabel, onOpenQuote }) {
   return (
     <div className="service">
       <div className="icon">{icon}</div>
       <h3>{title}</h3>
       <p>{text}</p>
-      <a href="#">
-        Explore <ArrowRight size={15} />
-      </a>
+      <button type="button" className="card-cta-btn" onClick={onOpenQuote}>
+        {ctaLabel} <ArrowRight size={15} />
+      </button>
     </div>
   );
 }
 
-export default function Services() {
+export default function Services({ onOpenQuote }) {
   const { servicesSection } = content;
 
   return (
@@ -33,6 +33,8 @@ export default function Services() {
             icon={renderIcon(item.icon)}
             title={item.title}
             text={item.text}
+            ctaLabel={servicesSection.cardCta || 'Get estimate'}
+            onOpenQuote={onOpenQuote}
           />
         ))}
       </div>
